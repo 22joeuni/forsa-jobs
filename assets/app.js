@@ -593,16 +593,3 @@ async function boot() {
 }
 
 document.addEventListener("DOMContentLoaded", boot);
-
-/* WIDEDEBUG (temporary) */
-if (location.search.includes("debug")) {
-  setTimeout(() => {
-    const w = document.documentElement.clientWidth;
-    const bad = [...document.querySelectorAll("body *")]
-      .map((el) => ({ el, r: el.getBoundingClientRect() }))
-      .filter(({ r }) => r.width > w + 2 || r.right > w + 2 || r.left < -2)
-      .slice(0, 12)
-      .map(({ el, r }) => `${el.tagName}.${String(el.className).slice(0, 28)}:w${Math.round(r.width)}:r${Math.round(r.right)}`);
-    document.title = `W=${w} SW=${document.documentElement.scrollWidth} BODY=${document.body.scrollWidth} :: ${bad.join(" | ")}`;
-  }, 1500);
-}
