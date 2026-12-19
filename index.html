@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>فرصة | لوحة وظائف الريموت المجمّعة</title>
+<meta name="description" content="فرصة: منصة تجميع وظائف الريموت — بيانات حقيقية من خمسة مصادر، مصنّفة بالعربي، مع بحث وفلاتر وبحث محفوظ وتنبيهات تيليجرام." />
+<meta name="theme-color" content="#060912" />
+<meta property="og:title" content="فرصة — لوحة وظائف الريموت المجمّعة" />
+<meta property="og:description" content="وظائف حقيقية من RemoteOK وArbeitnow وRemotive وJobicy وHimalayas في لوحة واحدة، بالعربي." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334e0a1'/%3E%3Cstop offset='1' stop-color='%237c6cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070c17'/%3E%3Cpath d='M20 44V20h18a9 9 0 010 18H28' stroke='url(%23g)' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><span>F</span></span>
+      <span>فرصة<span class="brand-sub">FORSA JOBS</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="active">الوظائف</a>
+      <a href="plans.html">الخطط</a>
+      <a href="architecture.html">البنية التقنية</a>
+      <a href="alerts.html">تنبيهات تيليجرام</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-ghost btn-sm" href="architecture.html">كيف يعمل؟</a>
+      <a class="btn btn-primary btn-sm" href="plans.html">ابدأ مجاناً</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="live-dot"></span> بيانات حقيقية · تحديث يومي من 5 مصادر</span>
+        <h1>وظائف الريموت الحقيقية،<br /><span class="grad-text">مجمّعة ومصنّفة بالعربي</span></h1>
+        <p class="lede">
+          نجمع الوظائف من RemoteOK وArbeitnow وRemotive وJobicy وHimalayas، ننظّفها ونصنّفها ونوحّد حقولها،
+          ثم نعرضها في لوحة بحث سريعة — مع تنبيه تيليجرام يصلك لحظة نزول وظيفة تطابق بحثك المحفوظ.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#jobs">استكشف الوظائف <span aria-hidden="true">←</span></a>
+          <a class="btn btn-ghost" href="plans.html">الخطط والأسعار</a>
+        </div>
+        <div class="stats" id="stats">
+          <div class="stat"><b class="num" data-count="jobs">—</b><span>وظيفة مجمّعة</span></div>
+          <div class="stat"><b class="num" data-count="sources">—</b><span>مصدر بيانات</span></div>
+          <div class="stat"><b class="num" data-count="countries">—</b><span>دولة</span></div>
+          <div class="stat"><b class="num" data-count="companies">—</b><span>شركة</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="feed-card">
+          <header>
+            <span class="t">آخر ما وصل للتو</span>
+            <span class="tiny en" id="feedClock" style="color:var(--mint)">live</span>
+          </header>
+          <div class="feed-rows" id="feedRows"></div>
+          <div class="tiny muted" style="margin-top:12px; display:flex; align-items:center; gap:7px">
+            <span class="live-dot"></span> يتحدّث مع كل دورة استخراج
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLBAR + JOBS -->
+  <div class="toolbar-wrap" id="jobs">
+    <div class="container toolbar">
+      <div class="search-row">
+        <label class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="ابحث بالمسمى الوظيفي، الشركة، أو المهارة…" autocomplete="off" />
+          <span class="kbd">/</span>
+        </label>
+        <button class="btn btn-ghost" id="saveSearch" title="حفظ هذه الفلاتر">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+          حفظ البحث
+        </button>
+        <button class="btn btn-ghost" id="resetFilters">مسح</button>
+      </div>
+
+      <div class="selects">
+        <select class="select" id="fCountry" aria-label="الدولة"></select>
+        <select class="select" id="fCategory" aria-label="التصنيف"></select>
+        <select class="select" id="fRemote" aria-label="نوع العمل">
+          <option value="">كل أنواع العمل</option>
+          <option value="remote">عن بُعد فقط</option>
+          <option value="onsite">من المكتب</option>
+        </select>
+        <select class="select" id="fSeniority" aria-label="المستوى">
+          <option value="">كل المستويات</option>
+          <option value="intern">تدريب</option>
+          <option value="junior">مبتدئ</option>
+          <option value="mid">متوسط</option>
+          <option value="senior">خبير</option>
+          <option value="lead">قيادي</option>
+        </select>
+        <select class="select" id="fSource" aria-label="المصدر"></select>
+        <select class="select" id="fSince" aria-label="تاريخ النشر">
+          <option value="">كل التواريخ</option>
+          <option value="1">آخر 24 ساعة</option>
+          <option value="3">آخر 3 أيام</option>
+          <option value="7">آخر أسبوع</option>
+          <option value="30">آخر شهر</option>
+        </select>
+        <select class="select" id="fSort" aria-label="الترتيب">
+          <option value="new">الأحدث أولاً</option>
+          <option value="match">الأقرب لملفي</option>
+          <option value="company">الشركة (أ-ي)</option>
+        </select>
+      </div>
+
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="results-head">
+      <div class="results-count" id="resultsCount">جارٍ تحميل البيانات…</div>
+      <div class="tiny muted" id="dataStamp"></div>
+    </div>
+
+    <div class="saved-bar" id="savedBar" hidden></div>
+
+    <div class="job-grid" id="jobGrid" aria-live="polite"></div>
+
+    <div class="load-more"><button class="btn btn-ghost" id="loadMore" hidden>عرض المزيد من الوظائف</button></div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>مش مجرد لستة لينكات</h2>
+        <p>طبقة تنظيم حقيقية فوق المصادر العامة: توحيد الحقول، تصنيف بالعربي، بحث محفوظ، وتنبيه فوري.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3>تجميع من 5 مصادر</h3>
+          <p>كل وظيفة في اللوحة لها مصدر معلن ورابط أصلي. نزيل التكرار بين المصادر ونوحّد المسميات والدول والرواتب.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z"/></svg></div>
+          <h3>تصنيف وذكاء اصطناعي</h3>
+          <p>تصنيف الوظيفة والمستوى والمهارات آلياً، وترتيب "الأقرب لملفك" بحساب تشابه TF-IDF داخل المتصفح.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div>
+          <h3>تنبيهات تيليجرام</h3>
+          <p>احفظ بحثك، وخلي n8n يراقب الوظائف الجديدة ويبعتلك رسالة تيليجرام فيها الوظيفة والرابط والراتب.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="reveal" style="border:1px solid rgba(52,224,161,.28); border-radius:26px; padding:44px; background:linear-gradient(120deg, rgba(52,224,161,.1), rgba(124,108,255,.1)); display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+        <div>
+          <h2 style="font-size:clamp(24px,2.6vw,34px); margin-bottom:8px">جاهز تجرّب اللوحة كاملة؟</h2>
+          <p class="muted" style="margin:0">بحث محفوظ، تنبيهات، تصدير، وخطط للفرق — نفس المنتج اللي بيشتغل عند العملاء.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn btn-primary" href="plans.html">شوف الخطط</a>
+          <a class="btn btn-ghost" href="architecture.html">كيف بُني؟</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="brand-mark"><span>F</span></span><span>فرصة<span class="brand-sub">FORSA JOBS</span></span></a>
+      <p class="footer-note">
+        نسخة عرض حقيقية: بيانات الوظائف مسحوبة فعلياً من واجهات عامة مجانية، واللوحة تعمل على ملفات ثابتة.
+        مصدر كل وظيفة مذكور على الكارت، والحقوق محفوظة لأصحابها.
+      </p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>المنتج</h4>
+        <a href="index.html">لوحة الوظائف</a>
+        <a href="plans.html">الخطط</a>
+        <a href="alerts.html">تنبيهات تيليجرام</a>
+        <a href="architecture.html">البنية التقنية</a>
+      </div>
+      <div>
+        <h4>المصادر</h4>
+        <a href="https://remoteok.com" target="_blank" rel="noopener">RemoteOK</a>
+        <a href="https://www.arbeitnow.com" target="_blank" rel="noopener">Arbeitnow</a>
+        <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>
+        <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>
+        <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- JOB DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="تفاصيل الوظيفة">
+  <div class="drawer-head" id="drawerHead"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast-stack" id="toasts"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

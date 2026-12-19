@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>الخطط والأسعار | فرصة</title>
+<meta name="description" content="خطط فرصة: مجاني للبحث، احترافي للتنبيهات والبحث المحفوظ، وأعمال للفرق والتصدير." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334e0a1'/%3E%3Cstop offset='1' stop-color='%237c6cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070c17'/%3E%3Cpath d='M20 44V20h18a9 9 0 010 18H28' stroke='url(%23g)' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark"><span>F</span></span><span>فرصة<span class="brand-sub">FORSA JOBS</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">الوظائف</a>
+      <a href="plans.html" class="active">الخطط</a>
+      <a href="architecture.html">البنية التقنية</a>
+      <a href="alerts.html">تنبيهات تيليجرام</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-ghost btn-sm" href="architecture.html">كيف يعمل؟</a>
+      <a class="btn btn-primary btn-sm" href="index.html">افتح اللوحة</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" style="padding-bottom:20px">
+    <div class="container" style="text-align:center">
+      <span class="eyebrow" style="margin-bottom:16px"><span class="live-dot"></span> خطط اشتراك واضحة · بدون عقود</span>
+      <h1 style="font-size:clamp(30px,4vw,50px); margin:14px auto 12px; max-width:16ch">اختار الخطة اللي على قد شغلك</h1>
+      <p class="muted" style="max-width:56ch; margin:0 auto 26px">
+        البحث والتصفح مجاني دايماً. الخطط المدفوعة بتفتح التنبيهات الفورية، الأبحاث المحفوظة الأكثر، والتصدير للفرق.
+      </p>
+      <div class="plan-toggle" id="planToggle">
+        <button class="active" data-period="monthly">شهري</button>
+        <button data-period="yearly">سنوي <span class="tiny" style="opacity:.8">−20%</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:30px">
+    <div class="container">
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>مجاني</h3>
+          <p class="tiny muted">للبحث والاستكشاف</p>
+          <div class="price"><b class="num">0</b><small>ج.م / للأبد</small></div>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> تصفح كل الوظائف المجمّعة</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> بحث وفلاتر كاملة</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> 3 أبحاث محفوظة</li>
+            <li class="off"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg> تنبيهات تيليجرام</li>
+            <li class="off"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg> تصدير CSV</li>
+          </ul>
+          <button class="btn btn-ghost btn-block" data-plan="مجاني">ابدأ مجاناً</button>
+        </article>
+
+        <article class="plan featured reveal">
+          <span class="ribbon">الأكثر اختياراً</span>
+          <h3>احترافي</h3>
+          <p class="tiny muted">للباحث الجاد عن وظيفة</p>
+          <div class="price"><b class="num" data-monthly="249" data-yearly="199">249</b><small>ج.م / شهر</small></div>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> كل مزايا المجاني</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> أبحاث محفوظة غير محدودة</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> تنبيهات تيليجرام فورية</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> ترتيب "الأقرب لملفي"</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> تصدير CSV</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-plan="احترافي">ابدأ 7 أيام تجربة</button>
+        </article>
+
+        <article class="plan reveal">
+          <h3>أعمال</h3>
+          <p class="tiny muted">لفرق التوظيف والفريلانسرز</p>
+          <div class="price"><b class="num" data-monthly="699" data-yearly="559">699</b><small>ج.م / شهر</small></div>
+          <ul>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> كل مزايا الاحترافي</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> 5 مستخدمين</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> تنبيهات لمجموعة تيليجرام</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Webhook + وصول API</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> دعم أولوية</li>
+          </ul>
+          <button class="btn btn-ghost btn-block" data-plan="أعمال">تواصل معنا</button>
+        </article>
+      </div>
+
+      <table class="compare reveal">
+        <thead>
+          <tr><th>الميزة</th><th>مجاني</th><th>احترافي</th><th>أعمال</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>تصفح الوظائف والفلاتر</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>أبحاث محفوظة</td><td>3</td><td>غير محدود</td><td>غير محدود</td></tr>
+          <tr><td>تنبيهات تيليجرام</td><td class="no">—</td><td class="yes">فردي</td><td class="yes">مجموعة</td></tr>
+          <tr><td>تصدير CSV</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>ترتيب الأقرب لملفك (TF-IDF)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Webhook / API</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>مستخدمين</td><td>1</td><td>1</td><td>5</td></tr>
+        </tbody>
+      </table>
+
+      <div class="faq reveal">
+        <details open>
+          <summary>الأسعار بالجنيه المصري؟</summary>
+          <p>أيوه، كل الأسعار بالجنيه المصري شهرياً. الدفع السنوي بيوفّر 20% وبيتحسب مرة واحدة.</p>
+        </details>
+        <details>
+          <summary>إيه اللي بيتبعت في تنبيه تيليجرام؟</summary>
+          <p>رسالة فيها المسمى، الشركة، الدولة، الراتب لو معلن، المهارات، ورابط التقديم المباشر — مرة واحدة لكل وظيفة جديدة تطابق بحثك، من غير تكرار.</p>
+        </details>
+        <details>
+          <summary>الوظائف دي حقيقية؟</summary>
+          <p>أيوه. كل وظيفة في اللوحة مسحوبة من مصدر عام (RemoteOK، Arbeitnow، Remotive، Jobicy، Himalayas) ولها رابط أصلي على كارت الوظيفة. المصدر مكتوب على كل كارت.</p>
+        </details>
+        <details>
+          <summary>أقدر ألغي في أي وقت؟</summary>
+          <p>الاشتراك شهري بدون التزام. تلغي من صفحة الحساب، والتنبيهات بتقف في آخر يوم مدفوع.</p>
+        </details>
+      </div>
+
+      <p class="tiny muted" style="margin-top:26px; text-align:center">
+        نسخة عرض: الدفع غير مفعّل في هذه النسخة، والخطط بتوضح شكل المنتج للعملاء.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="brand-mark"><span>F</span></span><span>فرصة<span class="brand-sub">FORSA JOBS</span></span></a>
+      <p class="footer-note">منصة تجميع وظائف: بيانات حقيقية من واجهات عامة، ولوحة بحث بالعربي.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>المنتج</h4>
+        <a href="index.html">لوحة الوظائف</a>
+        <a href="plans.html">الخطط</a>
+        <a href="alerts.html">تنبيهات تيليجرام</a>
+        <a href="architecture.html">البنية التقنية</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-stack" id="toasts"></div>
+
+<script>
+  const toggle = document.getElementById('planToggle');
+  toggle.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-period]');
+    if (!btn) return;
+    toggle.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+    const period = btn.dataset.period;
+    document.querySelectorAll('[data-monthly]').forEach((el) => {
+      el.textContent = period === 'yearly' ? el.dataset.yearly : el.dataset.monthly;
+    });
+    document.querySelectorAll('.plan .price small').forEach((el) => {
+      if (el.textContent.includes('شهر')) el.textContent = period === 'yearly' ? 'ج.م / شهر · سنوي' : 'ج.م / شهر';
+    });
+  });
+
+  document.querySelectorAll('[data-plan]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const stack = document.getElementById('toasts');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<span>✓</span><span>خطة ${btn.dataset.plan}: دي نسخة عرض، والاشتراك الحقيقي بيتوصل ببوابة دفع.</span>`;
+      stack.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    });
+  });
+
+  document.getElementById('menuToggle')?.addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
+</script>
+</body>
+</html>

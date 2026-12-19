@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-19T12:04:07.934116+00:00",
+  "total_jobs": 1049,
+  "sources": [
+    {
+      "source": "RemoteOK",
+      "jobs": 99,
+      "seconds": 1.0
+    },
+    {
+      "source": "Arbeitnow",
+      "jobs": 900,
+      "seconds": 4.8
+    },
+    {
+      "source": "Remotive",
+      "jobs": 13,
+      "seconds": 0.1
+    },
+    {
+      "source": "Jobicy",
+      "jobs": 50,
+      "seconds": 0.3
+    },
+    {
+      "source": "Himalayas",
+      "jobs": 20,
+      "seconds": 0.1
+    }
+  ],
+  "errors": [],
+  "countries": {
+    "Germany": 417,
+    "Worldwide": 153,
+    "France": 124,
+    "Switzerland": 93,
+    "Netherlands": 91,
+    "United Kingdom": 89,
+    "United States": 63,
+    "Brazil": 5,
+    "Australia": 4,
+    "Canada": 4,
+    "Philippines": 4,
+    "Spain": 1,
+    "Austria": 1
+  },
+  "categories": {
+    "engineering": {
+      "count": 338,
+      "label_ar": "هندسة برمجيات"
+    },
+    "other": {
+      "count": 158,
+      "label_ar": "أخرى"
+    },
+    "data": {
+      "count": 146,
+      "label_ar": "بيانات وذكاء اصطناعي"
+    },
+    "sales": {
+      "count": 140,
+      "label_ar": "مبيعات"
+    },
+    "ops": {
+      "count": 75,
+      "label_ar": "عمليات وإدارة"
+    },
+    "marketing": {
+      "count": 54,
+      "label_ar": "تسويق"
+    },
+    "design": {
+      "count": 52,
+      "label_ar": "تصميم"
+    },
+    "finance": {
+      "count": 37,
+      "label_ar": "مالية ومحاسبة"
+    },
+    "support": {
+      "count": 24,
+      "label_ar": "دعم عملاء"
+    },
+    "product": {
+      "count": 20,
+      "label_ar": "منتجات"
+    },
+    "writing": {
+      "count": 5,
+      "label_ar": "محتوى وكتابة"
+    }
+  },
+  "oldest_posted_at": "2026-11-19T14:58:42+00:00",
+  "newest_posted_at": "2026-12-19T11:20:11+00:00"
+}

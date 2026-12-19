@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تنبيهات تيليجرام | فرصة</title>
+<meta name="description" content="شكل رسالة التنبيه اللي بتوصل على تيليجرام من فرصة، والـ payload الحقيقي اللي بيتبعت للـ Bot API." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334e0a1'/%3E%3Cstop offset='1' stop-color='%237c6cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070c17'/%3E%3Cpath d='M20 44V20h18a9 9 0 010 18H28' stroke='url(%23g)' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+  .alert-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+  .json-box { max-height: 520px; overflow: auto; }
+  .copy-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .steps { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { position: relative; padding: 14px 16px 14px 46px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.02); font-size: 13.5px; color: #c8d2e4; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; inset-inline-start: 14px; top: 14px; width: 22px; height: 22px; border-radius: 7px; background: rgba(52,224,161,.14); color: #8df3cd; font-family: var(--font-en); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  @media (max-width: 900px) { .alert-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark"><span>F</span></span><span>فرصة<span class="brand-sub">FORSA JOBS</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">الوظائف</a>
+      <a href="plans.html">الخطط</a>
+      <a href="architecture.html">البنية التقنية</a>
+      <a href="alerts.html" class="active">تنبيهات تيليجرام</a>
+    </nav>
+    <div class="header-cta"><a class="btn btn-primary btn-sm" href="index.html">افتح اللوحة</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="section" style="padding-bottom:30px">
+    <div class="container">
+      <span class="eyebrow"><span class="live-dot"></span> Telegram Bot API · رسالة واحدة لكل وظيفة جديدة</span>
+      <h1 style="font-size:clamp(28px,3.6vw,44px); margin:16px 0 12px">التنبيه بيوصلك في تيليجرام، مش في الإيميل</h1>
+      <p class="muted" style="max-width:66ch">
+        المستخدم بيحفظ بحث (مثلاً: Python + عن بُعد). كل دورة استخراج، n8n بيقارن الوظائف الجديدة بالأبحاث المحفوظة،
+        وبيبعت رسالة واحدة لكل وظيفة مطابقة — مع الرابط المباشر للتقديم. تحت: شكل الرسالة، والـ payload الفعلي.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-bottom:50px">
+    <div class="container alert-grid">
+      <div class="reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="tg-head">
+              <div class="tg-av">F</div>
+              <div><b>Forsa Jobs Bot</b><small id="tgStatus">bot · بيبعت تنبيهات</small></div>
+            </div>
+            <div class="tg-body" id="tgBody">
+              <div class="tg-msg" style="opacity:.6">جارٍ تحميل نموذج الرسالة…</div>
+            </div>
+          </div>
+        </div>
+        <p class="tiny muted" style="text-align:center; margin-top:14px">
+          النموذج مبني من وظيفة حقيقية في البيانات (<span class="en" id="sampleJobId">…</span>).
+        </p>
+      </div>
+
+      <div class="reveal">
+        <div class="copy-row">
+          <h3 style="font-size:16px">الـ payload اللي بيتبعت للـ Bot API</h3>
+          <button class="btn btn-ghost btn-sm" id="copyPayload">نسخ</button>
+        </div>
+        <pre class="code json-box" id="payloadJson">جارٍ التحميل…</pre>
+
+        <h3 style="font-size:16px; margin-top:26px">إزاي بيتظبط في الإنتاج</h3>
+        <ol class="steps">
+          <li>بوت من <span class="en">@BotFather</span> → توكن، بيتخزن في متغيرات بيئة على VPS (مش في الكود).</li>
+          <li>المستخدم بيفتح البوت ويضغط <span class="en">Start</span> → n8n بيحفظ <span class="en">chat_id</span> في Supabase مع البحث المحفوظ.</li>
+          <li>n8n (كل 6 ساعات): يشغّل المجمّع → upsert في Supabase → يجيب الوظائف الجديدة → يطابقها بالأبحاث.</li>
+          <li>لكل مطابقة جديدة: <span class="en">sendMessage</span> بالـ payload ده، وتسجيل <span class="en">job_id</span> في <span class="en">alerts_sent</span> لمنع التكرار.</li>
+        </ol>
+
+        <div style="margin-top:22px">
+          <h3 style="font-size:16px; margin-bottom:10px">من ملف الإنتاج</h3>
+          <pre class="code"><span class="c"># telegram/alert.py — نفس الرسالة، جاهزة للإرسال</span>
+export TELEGRAM_BOT_TOKEN=<span class="s">"..."</span>
+export TELEGRAM_CHAT_ID=<span class="s">"182204111"</span>
+python3 telegram/alert.py --send</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="brand-mark"><span>F</span></span><span>فرصة<span class="brand-sub">FORSA JOBS</span></span></a>
+      <p class="footer-note">التنبيهات بتتبني في n8n وبتتبعت من بوت تيليجرام. النسخة دي بتعرض الـ payload الحقيقي بدون توكن.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>المنتج</h4>
+        <a href="index.html">لوحة الوظائف</a>
+        <a href="plans.html">الخطط</a>
+        <a href="architecture.html">البنية التقنية</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('menuToggle')?.addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function telegramHtml(text) {
+    return esc(text)
+      .replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>')
+      .replace(/&lt;i&gt;/g, '<i>').replace(/&lt;\/i&gt;/g, '</i>')
+      .replace(/\n/g, '<br>');
+  }
+
+  fetch('data/telegram-sample.json').then((r) => r.json()).then((payload) => {
+    const body = payload.body;
+    const buttons = (body.reply_markup?.inline_keyboard || []).flat();
+    const now = new Date();
+    const time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+    document.getElementById('tgBody').innerHTML = `
+      <div class="tg-msg">
+        ${telegramHtml(body.text)}
+        ${buttons.map((b) => `<a class="cta" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.text)}</a>`).join('')}
+        <span class="t">${time} ✓✓</span>
+      </div>
+      <div class="tg-msg" style="max-width:70%; background:#182430; color:#9fb0c3; font-size:11.5px; direction:ltr; text-align:left">
+        search: ${esc(payload.search)} · job: ${esc(payload.job_id)}
+      </div>`;
+
+    document.getElementById('sampleJobId').textContent = payload.job_id;
+    document.getElementById('payloadJson').textContent = JSON.stringify(payload, null, 2);
+    document.getElementById('tgStatus').textContent = `parse_mode: ${body.parse_mode} · chat ${body.chat_id}`;
+
+    document.getElementById('copyPayload').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+        document.getElementById('copyPayload').textContent = 'اتنسخ ✓';
+      } catch {
+        document.getElementById('copyPayload').textContent = 'انسخ يدوي';
+      }
+    });
+  }).catch(() => {
+    document.getElementById('payloadJson').textContent = 'data/telegram-sample.json غير متاح';
+  });
+</script>
+</body>
+</html>

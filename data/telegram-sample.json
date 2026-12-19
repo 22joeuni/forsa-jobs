@@ -1,0 +1,26 @@
+{
+  "method": "POST",
+  "url": "https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/sendMessage",
+  "body": {
+    "chat_id": "182204111",
+    "text": "🔔 <b>وظيفة جديدة تطابق بحثك</b>\n<i>Python · عن بُعد</i>\n\n<b>MLOps Engineer (English and French)</b>\n🏢 Intetics 2\n📍 France · عن بُعد\n📊 متوسط\n🛠 ci/cd\n\n📡 المصدر: Arbeitnow\n🕒 2026-12-19",
+    "parse_mode": "HTML",
+    "disable_web_page_preview": false,
+    "reply_markup": {
+      "inline_keyboard": [
+        [
+          {
+            "text": "قدّم على الوظيفة ↗",
+            "url": "https://www.arbeitnow.fr/jobs/companies/intetics-2/remote-mlops-engineer-english-and-french-france-212715"
+          },
+          {
+            "text": "كل الوظائف",
+            "url": "https://22joeuni.github.io/forsa-jobs/"
+          }
+        ]
+      ]
+    }
+  },
+  "job_id": "arbeitnow-remote-mlops-engineer-english-and-french-france-212715",
+  "search": "Python · عن بُعد"
+}

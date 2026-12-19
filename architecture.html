@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>البنية التقنية | فرصة</title>
+<meta name="description" content="كيف بُني فرصة: مجمّع Python، تنسيق n8n، Supabase، لوحة ثابتة، وتنبيهات تيليجرام — مع توضيح الصريح لما هو حقيقي ولما هو شكل الإنتاج." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334e0a1'/%3E%3Cstop offset='1' stop-color='%237c6cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070c17'/%3E%3Cpath d='M20 44V20h18a9 9 0 010 18H28' stroke='url(%23g)' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="brand-mark"><span>F</span></span><span>فرصة<span class="brand-sub">FORSA JOBS</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+    <nav class="nav" id="nav">
+      <a href="index.html">الوظائف</a>
+      <a href="plans.html">الخطط</a>
+      <a href="architecture.html" class="active">البنية التقنية</a>
+      <a href="alerts.html">تنبيهات تيليجرام</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary btn-sm" href="index.html">افتح اللوحة</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" style="padding-bottom:24px">
+    <div class="container">
+      <span class="eyebrow"><span class="live-dot"></span> خط الأنابيب كامل، من الـ API للتنبيه</span>
+      <h1 style="font-size:clamp(30px,4vw,48px); margin:18px 0 14px; max-width:22ch">إزاي بتتحوّل بيانات خام من 5 مواقع لرسالة تيليجرام في 3 ثواني</h1>
+      <p class="muted" style="max-width:70ch; font-size:16.5px">
+        فرصة مبني على طبقات منفصلة: مجمّع Python بيجيب البيانات وينظّفها، n8n بينظّم الدورة ويوزّع التنبيهات،
+        Supabase بيخزّن الوظائف والأبحاث المحفوظة، واللوحة بتقرأ وتعرض. كل جزء مستقل، وده اللي بيخلي إضافة مصدر جديد مسألة 20 سطر.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-bottom:40px">
+    <div class="container">
+      <div class="pipeline">
+        <div class="pipe reveal">
+          <div class="step">01</div>
+          <div class="body">
+            <h3>الاستخراج من المصادر العامة</h3>
+            <p>طلب لكل واجهة عامة: RemoteOK، Arbeitnow (6 صفحات)، Remotive، Jobicy، Himalayas. مع إعادة محاولة وتوقيت لكل مصدر.</p>
+          </div>
+          <div class="stack"><span>Python</span><span>urllib</span></div>
+        </div>
+
+        <div class="pipe reveal">
+          <div class="step">02</div>
+          <div class="body">
+            <h3>التوحيد والتنظيف والتخصيص</h3>
+            <p>تحويل كل وظيفة لمخطط واحد: عنوان، شركة، دولة، تصنيف عربي، مستوى، مهارات، راتب، تاريخ، رابط. إزالة التكرار بين المصادر بمفتاح (عنوان + شركة).</p>
+          </div>
+          <div class="stack"><span>Python</span><span>regex</span><span>heuristics</span></div>
+        </div>
+
+        <div class="pipe reveal">
+          <div class="step">03</div>
+          <div class="body">
+            <h3>إثراء بالذكاء الاصطناعي</h3>
+            <p>تصنيف الوظيفة والمستوى واستخراج المهارات آلياً. في الإنتاج: عقدة AI في n8n بتستدعي موديل LLM. في العرض: نفس المنطق بقواعد حتمية (بدون مفتاح API).</p>
+          </div>
+          <div class="stack"><span>n8n AI</span><span>LLM</span><span>fallback</span></div>
+        </div>
+
+        <div class="pipe reveal">
+          <div class="step">04</div>
+          <div class="body">
+            <h3>التخزين</h3>
+            <p>Supabase Postgres: جدول jobs بمفتاح فريد لكل وظيفة (upsert)، جدول saved_searches للاشتراكات، وview للإحصاء اليومي. RLS مفعّل.</p>
+          </div>
+          <div class="stack"><span>Supabase</span><span>Postgres</span><span>RLS</span></div>
+        </div>
+
+        <div class="pipe reveal">
+          <div class="step">05</div>
+          <div class="body">
+            <h3>اللوحة</h3>
+            <p>واجهة عربية RTL: بحث فوري، فلاتر (دولة، تصنيف، نوع العمل، مستوى، مصدر، تاريخ)، تفاصيل، أبحاث محفوظة، ترتيب تشابه TF-IDF.</p>
+          </div>
+          <div class="stack"><span>JS</span><span>GitHub Pages</span></div>
+        </div>
+
+        <div class="pipe reveal">
+          <div class="step">06</div>
+          <div class="body">
+            <h3>التنبيهات</h3>
+            <p>n8n بيقارن الوظائف الجديدة بأبحاث المستخدمين المحفوظة، وبيبعت رسالة تيليجرام واحدة لكل وظيفة جديدة مطابقة — مع منع التكرار.</p>
+          </div>
+          <div class="stack"><span>n8n</span><span>Telegram Bot API</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head">
+        <h2>إيه الحقيقي وإيه شكل الإنتاج؟</h2>
+        <p>الشفافية جزء من العرض: العميل لازم يعرف الفرق بين اللي بيشتغل دلوقتي واللي بيتحوّل لسيرفر.</p>
+      </div>
+
+      <div class="honest">
+        <div class="col reveal">
+          <h3><span class="badge-real">●</span> حقيقي وشغّال في النسخة دي</h3>
+          <ul>
+            <li><b id="realJobs">1,049</b> وظيفة حقيقية مسحوبة من 5 واجهات عامة، بتاريخ نزولها الأصلي.</li>
+            <li>سكربت الاستخراج <code class="en">collector/collect.py</code> بيشتغل فعلياً وينتج <code class="en">data/jobs.json</code>.</li>
+            <li>لوحة بحث كاملة بفلاتر شغالة على البيانات دي، وتفاصيل وظيفة، وأبحاث محفوظة في المتصفح.</li>
+            <li>ترتيب "الأقرب لملفي" بحساب TF-IDF داخل المتصفح (مش وهمي).</li>
+            <li>ملف n8n workflow كامل (JSON) وسكيما Supabase SQL جاهزين للاستيراد.</li>
+            <li>سكربت تيليجرام + نموذج الرسالة الفعلي اللي بيتبعت.</li>
+          </ul>
+        </div>
+        <div class="col reveal">
+          <h3><span class="badge-mock">●</span> شكل الإنتاج (بيتشغّل على سيرفر)</h3>
+          <ul>
+            <li>اللوحة هنا بتقرأ ملف ثابت على GitHub Pages بدل ما تقرأ من Supabase مباشرة.</li>
+            <li>دورة الاستخراج بتتشغّل يدوياً/بـ cron، مش جدولة n8n حيّة على VPS.</li>
+            <li>Supabase جاهز بالسكيما بس مش موصول في النسخة الثابتة.</li>
+            <li>رسالة تيليجرام معروضة كنموذج payload جاهز للإرسال (بدون توكن بوت في نسخة العرض).</li>
+            <li>الاشتراكات والدفع: واجهة الخطط موجودة، بوابة الدفع مش مفعّلة.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="container">
+      <div class="section-head"><h2>من الكود</h2><p>أجزاء مختصرة من الملفات الفعلية في الريبو.</p></div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:16px">
+        <div class="reveal">
+          <h3 style="font-size:15px; margin-bottom:10px">مجمّع Python — توحيد الوظيفة</h3>
+          <pre class="code"><span class="c"># collector/collect.py</span>
+<span class="k">def</span> job_record(**kw):
+    blob = <span class="s">" "</span>.join(str(kw.get(k) <span class="k">or</span> <span class="s">""</span>)
+        <span class="k">for</span> k <span class="k">in</span> (<span class="s">"title"</span>, <span class="s">"tags"</span>, <span class="s">"description"</span>))
+    <span class="k">return</span> {
+        <span class="s">"id"</span>: kw[<span class="s">"id"</span>],
+        <span class="s">"title"</span>: kw[<span class="s">"title"</span>].strip(),
+        <span class="s">"company"</span>: kw.get(<span class="s">"company"</span>),
+        <span class="s">"country"</span>: kw.get(<span class="s">"country"</span>),
+        <span class="s">"category"</span>: guess_category(blob),
+        <span class="s">"seniority"</span>: normalize_seniority(
+            kw.get(<span class="s">"seniority"</span>), kw.get(<span class="s">"title"</span>)),
+        <span class="s">"skills"</span>: extract_skills(blob),
+        <span class="s">"posted_at"</span>: kw.get(<span class="s">"posted_at"</span>),
+        <span class="s">"url"</span>: kw.get(<span class="s">"url"</span>),
+    }</pre>
+        </div>
+
+        <div class="reveal">
+          <h3 style="font-size:15px; margin-bottom:10px">Supabase — الجدول والأبحاث المحفوظة</h3>
+          <pre class="code"><span class="c">-- supabase/schema.sql</span>
+<span class="k">create table</span> public.jobs (
+  id          text <span class="k">primary key</span>,
+  title       text <span class="k">not null</span>,
+  company     text,
+  country     text,
+  category    text,
+  seniority   text,
+  remote      text,
+  salary      text,
+  skills      text[],
+  posted_at   timestamptz,
+  url         text,
+  source      text,
+  created_at  timestamptz <span class="k">default</span> now()
+);
+
+<span class="k">create table</span> public.saved_searches (
+  id          uuid <span class="k">primary key default</span> gen_random_uuid(),
+  user_id     uuid <span class="k">references</span> auth.users,
+  name        text,
+  filters     jsonb,
+  telegram_chat_id text
+);</pre>
+        </div>
+
+        <div class="reveal">
+          <h3 style="font-size:15px; margin-bottom:10px">n8n — دورة كل 6 ساعات</h3>
+          <pre class="code"><span class="c">// n8n/forsa-collector.workflow.json (مختصر)</span>
+{
+  <span class="s">"nodes"</span>: [
+    { <span class="s">"name"</span>: <span class="s">"Every 6 hours"</span>,
+      <span class="s">"type"</span>: <span class="s">"n8n-nodes-base.scheduleTrigger"</span> },
+    { <span class="s">"name"</span>: <span class="s">"Run collector"</span>,
+      <span class="s">"type"</span>: <span class="s">"n8n-nodes-base.executeCommand"</span> },
+    { <span class="s">"name"</span>: <span class="s">"Upsert to Supabase"</span>,
+      <span class="s">"type"</span>: <span class="s">"n8n-nodes-base.httpRequest"</span> },
+    { <span class="s">"name"</span>: <span class="s">"Telegram"</span>,
+      <span class="s">"type"</span>: <span class="s">"n8n-nodes-base.telegram"</span> }
+  ]
+}</pre>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:26px">
+        <h3 style="font-size:15px; margin-bottom:10px">شغّل الاستخراج بنفسك</h3>
+        <pre class="code"><span class="c"># 30 ثانية، stdlib بس — مفيش pip install</span>
+git clone https://github.com/22joeuni/forsa-jobs
+<span class="k">cd</span> forsa-jobs
+python3 collector/collect.py --offline-ok
+<span class="c"># -> data/jobs.json + data/meta.json</span></pre>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:26px">
+        <a class="btn btn-ghost" href="https://github.com/22joeuni/forsa-jobs" target="_blank" rel="noopener">الريبو على GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/22joeuni/forsa-jobs/blob/main/collector/collect.py" target="_blank" rel="noopener">collect.py ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/22joeuni/forsa-jobs/blob/main/supabase/schema.sql" target="_blank" rel="noopener">schema.sql ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/22joeuni/forsa-jobs/tree/main/n8n" target="_blank" rel="noopener">n8n workflows ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="brand-mark"><span>F</span></span><span>فرصة<span class="brand-sub">FORSA JOBS</span></span></a>
+      <p class="footer-note">مجمّع وظائف بطبقات منفصلة: Python للاستخراج، n8n للتنسيق، Supabase للتخزين، وتيليجرام للتنبيه.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>المنتج</h4>
+        <a href="index.html">لوحة الوظائف</a>
+        <a href="plans.html">الخطط</a>
+        <a href="alerts.html">تنبيهات تيليجرام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('menuToggle')?.addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
+  fetch('data/meta.json').then((r) => r.json()).then((meta) => {
+    const el = document.getElementById('realJobs');
+    if (el && meta.total_jobs) el.textContent = meta.total_jobs.toLocaleString('en');
+  }).catch(() => {});
+</script>
+</body>
+</html>
