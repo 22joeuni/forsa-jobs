@@ -226,8 +226,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 800; letter-spacing:
 }
 .float-chip b { font-size: 17px; font-weight: 700; color: #8df3cd; }
 .float-chip span { font-size: 10.5px; color: var(--muted); }
-.float-chip.chip-a { top: 34px; inset-inline-start: 8%; }
-.float-chip.chip-b { bottom: 42px; inset-inline-end: 4%; animation-delay: -3s; }
+.float-chip.chip-a { top: -4px; right: 0; }
+.float-chip.chip-b { bottom: -6px; left: 0; animation-delay: -3s; }
 .float-chip.chip-b b { color: #c4bbff; }
 @keyframes floaty { 50% { transform: translateY(-9px); } }
 
