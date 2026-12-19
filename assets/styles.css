@@ -189,7 +189,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 800; letter-spacing:
   100% { box-shadow: 0 0 0 0 rgba(52, 224, 161, 0); }
 }
 
-.hero h1 { font-size: clamp(34px, 4.4vw, 58px); margin: 20px 0 16px; line-height: 1.15; }
+.hero h1 { font-size: clamp(32px, 4vw, 52px); margin: 20px 0 16px; line-height: 1.18; max-width: 16ch; }
 .grad-text {
   background: linear-gradient(100deg, var(--mint) 0%, #7ff3c9 30%, var(--violet) 75%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -217,8 +217,22 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 800; letter-spacing:
 .orbit.orbit-2::after { background: var(--violet); box-shadow: 0 0 18px 4px rgba(124, 108, 255, 0.6); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+.float-chip {
+  position: absolute; z-index: 3; display: flex; flex-direction: column; gap: 1px;
+  padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line-strong);
+  background: rgba(14, 21, 38, 0.92); backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -28px #000;
+  animation: floaty 6s ease-in-out infinite;
+}
+.float-chip b { font-size: 17px; font-weight: 700; color: #8df3cd; }
+.float-chip span { font-size: 10.5px; color: var(--muted); }
+.float-chip.chip-a { top: 34px; inset-inline-start: 8%; }
+.float-chip.chip-b { bottom: 42px; inset-inline-end: 4%; animation-delay: -3s; }
+.float-chip.chip-b b { color: #c4bbff; }
+@keyframes floaty { 50% { transform: translateY(-9px); } }
+
 .feed-card {
-  position: absolute; inset-inline-start: 50%; top: 50%; width: min(360px, 86%);
+  position: absolute; inset-inline-start: 50%; top: 50%; width: min(400px, 88%);
   transform: translate(50%, -50%);
   background: linear-gradient(180deg, rgba(19, 28, 48, 0.96), rgba(13, 20, 35, 0.96));
   border: 1px solid var(--line-strong); border-radius: var(--radius-lg);

@@ -523,6 +523,7 @@ function animateStats() {
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
+    setTimeout(() => { el.textContent = target.toLocaleString("en"); }, 1400);
   });
 }
 
