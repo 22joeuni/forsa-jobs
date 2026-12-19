@@ -18,7 +18,7 @@ Sending for real
 Set both environment variables and the same payload is posted to Telegram:
 
     export TELEGRAM_BOT_TOKEN="123456:ABC..."
-    export TELEGRAM_CHAT_ID="182204111"
+    export TELEGRAM_CHAT_ID="123456789"
     python3 telegram/alert.py --send
 
 The token is read from the environment only — never hard-coded, never logged.
@@ -53,7 +53,7 @@ def pick_job(job_id=None):
     return jobs[0]
 
 
-def build_payload(job, chat_id="182204111", search_name="Python · عن بُعد"):
+def build_payload(job, chat_id="123456789", search_name="Python · عن بُعد"):
     """The message n8n sends. HTML parse mode keeps the job data readable in RTL."""
     lines = [
         "🔔 <b>وظيفة جديدة تطابق بحثك</b>",
@@ -116,7 +116,7 @@ def main():
     args = ap.parse_args()
 
     job = pick_job(args.id)
-    payload = build_payload(job, chat_id=os.environ.get("TELEGRAM_CHAT_ID", "182204111"))
+    payload = build_payload(job, chat_id=os.environ.get("TELEGRAM_CHAT_ID", "123456789"))
 
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=2)
