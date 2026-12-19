@@ -123,13 +123,19 @@ function computeMatchScores(jobs) {
   }
   const N = jobs.length || 1;
   const idf = new Map(PROFILE_TERMS.map((t) => [t, Math.log((N + 1) / ((df.get(t) || 0) + 1)) + 1]));
-  const maxIdf = PROFILE_TERMS.reduce((sum, t) => sum + idf.get(t), 0);
-  const scores = new Map();
-  jobs.forEach((job, index) => {
+  const raw = jobs.map((job, index) => {
     const tokens = tokenized[index];
     let score = 0;
     for (const term of PROFILE_TERMS) if (tokens.has(term)) score += idf.get(term);
-    scores.set(job.id, Math.min(99, Math.round((score / maxIdf) * 100)));
+    return score;
+  });
+  // Scale against the 95th percentile so a strong match reads as a high number
+  // instead of every job sitting near zero.
+  const sorted = [...raw].sort((a, b) => a - b);
+  const p95 = sorted[Math.floor(sorted.length * 0.95)] || 1;
+  const scores = new Map();
+  jobs.forEach((job, index) => {
+    scores.set(job.id, Math.max(2, Math.min(99, Math.round((raw[index] / p95) * 100))));
   });
   return scores;
 }
@@ -208,6 +214,7 @@ function cardHTML(job) {
         <svg width="14" height="14" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-4-7 4V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
       </button>
     </div>
+    <p class="card-desc">${esc((job.description || "").slice(0, 150))}${(job.description || "").length > 150 ? "…" : ""}</p>
     <div class="card-tags">
       <span class="tag-pill cat">${esc(job.category_ar)}</span>
       ${job.salary ? `<span class="tag-pill money">${esc(job.salary)}</span>` : ""}
@@ -510,7 +517,7 @@ function animateStats() {
     const target = targets[el.dataset.count] || 0;
     const start = performance.now();
     const step = (now) => {
-      const p = Math.min(1, (now - start) / 1100);
+      const p = Math.min(1, (now - start) / 650);
       const eased = 1 - Math.pow(1 - p, 3);
       el.textContent = Math.round(target * eased).toLocaleString("en");
       if (p < 1) requestAnimationFrame(step);
@@ -539,10 +546,12 @@ function renderFeed() {
 }
 
 function initReveal() {
+  document.documentElement.classList.add("js");
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("in"); });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.05, rootMargin: "0px 0px -40px 0px" });
   $$(".reveal").forEach((el) => io.observe(el));
+  setTimeout(() => $$(".reveal").forEach((el) => el.classList.add("in")), 1800);
 }
 
 /* --------------------------------------------------------------------- boot */
@@ -583,3 +592,16 @@ async function boot() {
 }
 
 document.addEventListener("DOMContentLoaded", boot);
+
+/* WIDEDEBUG (temporary) */
+if (location.search.includes("debug")) {
+  setTimeout(() => {
+    const w = document.documentElement.clientWidth;
+    const bad = [...document.querySelectorAll("body *")]
+      .map((el) => ({ el, r: el.getBoundingClientRect() }))
+      .filter(({ r }) => r.width > w + 2 || r.right > w + 2 || r.left < -2)
+      .slice(0, 12)
+      .map(({ el, r }) => `${el.tagName}.${String(el.className).slice(0, 28)}:w${Math.round(r.width)}:r${Math.round(r.right)}`);
+    document.title = `W=${w} SW=${document.documentElement.scrollWidth} BODY=${document.body.scrollWidth} :: ${bad.join(" | ")}`;
+  }, 1500);
+}
