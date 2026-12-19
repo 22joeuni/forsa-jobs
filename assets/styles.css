@@ -226,13 +226,13 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 800; letter-spacing:
 }
 .float-chip b { font-size: 17px; font-weight: 700; color: #8df3cd; }
 .float-chip span { font-size: 10.5px; color: var(--muted); }
-.float-chip.chip-a { top: -4px; right: 0; }
-.float-chip.chip-b { bottom: -6px; left: 0; animation-delay: -3s; }
+.float-chip.chip-a { top: -12px; right: 0; }
+.float-chip.chip-b { bottom: -12px; left: 0; animation-delay: -3s; }
 .float-chip.chip-b b { color: #c4bbff; }
 @keyframes floaty { 50% { transform: translateY(-9px); } }
 
 .feed-card {
-  position: absolute; inset-inline-start: 50%; top: 50%; width: min(400px, 88%);
+  position: absolute; inset-inline-start: 50%; top: 50%; width: min(360px, 88%);
   transform: translate(50%, -50%);
   background: linear-gradient(180deg, rgba(19, 28, 48, 0.96), rgba(13, 20, 35, 0.96));
   border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
