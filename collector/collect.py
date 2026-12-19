@@ -3,23 +3,45 @@
 Forsa Jobs collector
 ====================
 
-Pulls public job feeds from five free, public APIs, normalizes every posting
+Pulls public job feeds from three free, public APIs, normalizes every posting
 into one schema, de-duplicates, enriches with a light classifier and writes:
 
     data/jobs.json   the normalized dataset used by the dashboard
     data/meta.json   run metadata (per-source counts, timings, categories)
 
-Sources
--------
+Sources and their terms (checked 2026-12-19)
+-------------------------------------------
     RemoteOK    https://remoteok.com/api
-    Arbeitnow   https://www.arbeitnow.com/api/job-board-api?page=N
-    Remotive    https://remotive.com/api/remote-jobs
-    Jobicy      https://jobicy.com/api/v2/remote-jobs
-    Himalayas   https://himalayas.app/jobs/api
+        "Please link back (with follow, and without nofollow!) to the URL on
+        Remote OK and mention Remote OK as a source." No logo use.
+        -> we keep the original listing URL and credit the source with a
+           follow link on every card. No rel="nofollow" anywhere.
 
-All five are public endpoints published for this purpose. Each source is
-credited in the dashboard footer and on every job card, as RemoteOK's API
-terms require.
+    Arbeitnow   https://www.arbeitnow.com/api/job-board-api?page=N
+        Free public API; "please do not abuse", link back to the site,
+        commercial use needs a paid plan.
+        -> link back to the Arbeitnow listing on every card.
+
+    Jobicy      https://jobicy.com/api/v2/remote-jobs
+        "ensure Jobicy is clearly credited with a direct link to the source,
+        and all application buttons redirect to the original job URL".
+        -> credit + apply button points at the Jobicy listing URL.
+
+Deliberately NOT collected
+--------------------------
+    Remotive    https://remotive.com/api/remote-jobs
+        Its API terms say: "do not submit Remotive jobs to third Party
+        websites" and "Displaying our jobs in order to collect signups/email
+        addresses to show a listing constitutes a breach of our terms".
+        This demo is a third-party site with signup UI, so Remotive is out
+        unless a paid commercial API agreement is in place.
+
+    Himalayas   https://himalayas.app/jobs/api
+        Its API terms allow showing jobs on your own site, but forbid passing
+        them on "to other job boards, aggregators ... including through feeds
+        or JobPosting structured data". A public repo that ships the collected
+        feed is exactly that, so Himalayas is out until the data is served
+        from a private backend.
 
 Usage
 -----
@@ -440,35 +462,6 @@ def fetch_arbeitnow(pages=3):
     return out
 
 
-def fetch_remotive():
-    payload = get_json("https://remotive.com/api/remote-jobs")
-    out = []
-    for item in payload.get("jobs") or []:
-        title = item.get("title") or ""
-        tags = " ".join(item.get("tags") or [])
-        desc = strip_html(item.get("description"), 1400)
-        out.append(job_record(
-            id=f"remotive-{item.get('id')}",
-            source="Remotive",
-            source_key="remotive",
-            title=title,
-            company=item.get("company_name"),
-            company_logo=item.get("company_logo") or "",
-            location=item.get("candidate_required_location") or "Worldwide",
-            country=guess_country(item.get("candidate_required_location"), default="Worldwide"),
-            remote="remote",
-            category=guess_category(f"{item.get('category','')} {title} {tags}"),
-            seniority=guess_seniority(f"{title} {tags}"),
-            employment_type=norm_employment(item.get("job_type")),
-            skills=extract_skills(f"{title} {tags} {desc}"),
-            salary=item.get("salary") or "",
-            posted_at=to_iso(item.get("publication_date")),
-            url=item.get("url") or "",
-            description=desc,
-        ))
-    return out
-
-
 def fetch_jobicy(count=50):
     payload = get_json(f"https://jobicy.com/api/v2/remote-jobs?count={count}")
     out = []
@@ -493,39 +486,6 @@ def fetch_jobicy(count=50):
             skills=extract_skills(f"{title} {industries} {desc}"),
             posted_at=to_iso(item.get("pubDate")),
             url=item.get("url") or "",
-            description=desc,
-        ))
-    return out
-
-
-def fetch_himalayas(limit=60):
-    payload = get_json(f"https://himalayas.app/jobs/api?limit={limit}")
-    out = []
-    for item in payload.get("jobs") or []:
-        title = item.get("title") or ""
-        cats = " ".join((item.get("categories") or []) + (item.get("parentCategories") or []))
-        desc = strip_html(item.get("excerpt") or item.get("description"), 1400)
-        salary = ""
-        if item.get("minSalary") and item.get("maxSalary"):
-            cur = item.get("currency") or "USD"
-            salary = f"{cur} {int(item['minSalary']):,} - {int(item['maxSalary']):,}"
-        out.append(job_record(
-            id=f"himalayas-{slug(item.get('companySlug'))}-{slug(title)}",
-            source="Himalayas",
-            source_key="himalayas",
-            title=title,
-            company=item.get("companyName"),
-            company_logo=item.get("companyLogo") or "",
-            location=", ".join(item.get("locationRestrictions") or []) or "Worldwide",
-            country=guess_country(", ".join(item.get("locationRestrictions") or []), default="Worldwide"),
-            remote="remote",
-            category=guess_category(f"{cats} {title}"),
-            seniority=", ".join(item.get("seniority") or []).lower() or guess_seniority(title),
-            employment_type=norm_employment(item.get("employmentType")),
-            skills=extract_skills(f"{title} {cats} {desc}"),
-            salary=salary,
-            posted_at=to_iso(item.get("pubDate")),
-            url=item.get("applicationLink") or item.get("guid") or "",
             description=desc,
         ))
     return out
@@ -559,9 +519,7 @@ def main():
     sources = [
         ("RemoteOK", fetch_remoteok),
         ("Arbeitnow", lambda: fetch_arbeitnow(3)),
-        ("Remotive", fetch_remotive),
         ("Jobicy", lambda: fetch_jobicy(50)),
-        ("Himalayas", lambda: fetch_himalayas(60)),
     ]
 
     rows, stats, errors = [], [], []

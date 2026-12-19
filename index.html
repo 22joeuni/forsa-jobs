@@ -4,15 +4,22 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>فرصة | لوحة وظائف الريموت المجمّعة</title>
-<meta name="description" content="فرصة: منصة تجميع وظائف الريموت — بيانات حقيقية من خمسة مصادر، مصنّفة بالعربي، مع بحث وفلاتر وبحث محفوظ وتنبيهات تيليجرام." />
+<meta name="description" content="فرصة (نسخة عرض): منصة تجميع وظائف الريموت — بيانات حقيقية من 3 مصادر عامة، مصنّفة بالعربي، مع بحث وفلاتر وبحث محفوظ." />
 <meta name="theme-color" content="#060912" />
 <meta property="og:title" content="فرصة — لوحة وظائف الريموت المجمّعة" />
-<meta property="og:description" content="وظائف حقيقية من RemoteOK وArbeitnow وRemotive وJobicy وHimalayas في لوحة واحدة، بالعربي." />
+<meta property="og:description" content="نسخة عرض: وظائف حقيقية من RemoteOK وArbeitnow وJobicy في لوحة واحدة، بالعربي." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334e0a1'/%3E%3Cstop offset='1' stop-color='%237c6cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070c17'/%3E%3Cpath d='M20 44V20h18a9 9 0 010 18H28' stroke='url(%23g)' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=20261219f" />
+<link rel="stylesheet" href="assets/styles.css?v=20261219g" />
 </head>
 <body>
+
+<div class="demo-bar">
+  <div class="container">
+    <b>نسخة عرض (Demo).</b> الوظائف بيانات حقيقية مسحوبة يدوياً من 3 مصادر عامة — الجدولة التلقائية والاشتراكات والتنبيهات على تيليجرام <b>مش متشغّلة</b> في النسخة دي.
+    <a href="architecture.html">إيه الحقيقي وإيه شكل الإنتاج؟</a>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="container">
@@ -39,14 +46,13 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow"><span class="live-dot"></span> بيانات حقيقية · تحديث يومي من 5 مصادر</span>
+        <span class="eyebrow"><span class="live-dot"></span> نسخة عرض · بيانات حقيقية من 3 مصادر عامة</span>
         <h1>وظائف ريموت حقيقية،<br /><span class="grad-text">مجمّعة ومصنّفة بالعربي</span></h1>
         <p class="lede">
-          بنجمع الوظائف من خمسة مصادر عامة، ننظّفها ونصنّفها ونوحّد حقولها، ثم نعرضها في لوحة بحث سريعة —
-          مع تنبيه تيليجرام يصلك لحظة نزول وظيفة تطابق بحثك المحفوظ.
+          الوظائف هنا بيانات حقيقية اتجمعت يدوياً من 3 مصادر عامة، اتنظّفت واتوحّدت واتصنّفت بالعربي. في الإنتاج نفس اللوحة بتتغذّى آلياً من Supabase وبتنبّه على تيليجرام.
         </p>
         <div class="source-row">
-          <span class="src">RemoteOK</span><span class="src">Arbeitnow</span><span class="src">Remotive</span><span class="src">Jobicy</span><span class="src">Himalayas</span>
+          <span class="src">RemoteOK</span><span class="src">Arbeitnow</span><span class="src">Jobicy</span>
         </div>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#jobs">استكشف الوظائف <span aria-hidden="true">←</span></a>
@@ -64,7 +70,7 @@
         <div class="orbit"></div>
         <div class="orbit orbit-2"></div>
         <div class="float-chip chip-a"><b class="num" id="chipJobs">1,049</b><span>وظيفة متاحة الآن</span></div>
-        <div class="float-chip chip-b"><b class="num">6h</b><span>دورة تحديث تلقائي</span></div>
+        <div class="float-chip chip-b"><b class="en">Demo</b><span>بيانات ثابتة مش لايف</span></div>
         <div class="feed-card">
           <header>
             <span class="t">آخر ما وصل للتو</span>
@@ -72,7 +78,7 @@
           </header>
           <div class="feed-rows" id="feedRows"></div>
           <div class="tiny muted" style="margin-top:12px; display:flex; align-items:center; gap:7px">
-            <span class="live-dot"></span> يتحدّث مع كل دورة استخراج
+            <span class="live-dot"></span> بيانات ثابتة من آخر تشغيل
           </div>
         </div>
       </div>
@@ -153,8 +159,8 @@
       <div class="feature-grid">
         <article class="feature reveal">
           <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
-          <h3>تجميع من 5 مصادر</h3>
-          <p>كل وظيفة في اللوحة لها مصدر معلن ورابط أصلي. نزيل التكرار بين المصادر ونوحّد المسميات والدول والرواتب.</p>
+          <h3>تجميع من 3 مصادر</h3>
+          <p>كل وظيفة في اللوحة لها مصدر معلن ورابط للإعلان الأصلي. نزيل التكرار بين المصادر ونوحّد المسميات والدول والرواتب.</p>
         </article>
         <article class="feature reveal">
           <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z"/></svg></div>
@@ -192,7 +198,7 @@
     <div>
       <a class="brand" href="index.html"><span class="brand-mark"><span>F</span></span><span>فرصة<span class="brand-sub">FORSA JOBS</span></span></a>
       <p class="footer-note">
-        نسخة عرض حقيقية: بيانات الوظائف مسحوبة فعلياً من واجهات عامة مجانية، واللوحة تعمل على ملفات ثابتة.
+        نسخة عرض: بيانات الوظائف مسحوبة فعلياً من واجهات عامة مجانية، واللوحة بتشتغل على ملفات ثابتة — مفيش تحديث تلقائي ولا اشتراكات ولا تنبيهات حيّة.
         مصدر كل وظيفة مذكور على الكارت، والحقوق محفوظة لأصحابها.
       </p>
     </div>
@@ -208,9 +214,7 @@
         <h4>المصادر</h4>
         <a href="https://remoteok.com" target="_blank" rel="noopener">RemoteOK</a>
         <a href="https://www.arbeitnow.com" target="_blank" rel="noopener">Arbeitnow</a>
-        <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>
         <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a>
-        <a href="https://himalayas.app" target="_blank" rel="noopener">Himalayas</a>
       </div>
     </div>
   </div>
@@ -226,6 +230,6 @@
 
 <div class="toast-stack" id="toasts"></div>
 
-<script src="assets/app.js?v=20261219f"></script>
+<script src="assets/app.js?v=20261219g"></script>
 </body>
 </html>

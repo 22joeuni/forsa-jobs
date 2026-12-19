@@ -1,8 +1,11 @@
 # فرصة · Forsa Jobs
 
-An Arabic-first job aggregation platform: a Python collector pulls real jobs from five public
+An Arabic-first job aggregation platform: a Python collector pulls real jobs from three public
 job APIs, normalizes and enriches them, and a static dashboard serves them with search, filters,
-saved searches and Telegram alerts.
+saved searches and a Telegram alert pipeline.
+
+**This is a demo.** The job data is real and was collected by hand; the schedule, subscriptions and
+Telegram alerts are production shape and are not running here.
 
 **Live demo:** https://22joeuni.github.io/forsa-jobs/
 **Architecture page:** https://22joeuni.github.io/forsa-jobs/architecture.html
@@ -14,7 +17,7 @@ saved searches and Telegram alerts.
 
 | Piece | Status |
 | --- | --- |
-| Job dataset (1,049 jobs, 5 sources, real posting dates) | **Real** — collected from public APIs |
+| Job dataset (1,015 jobs, 3 sources, real posting dates) | **Real** — collected from public APIs |
 | `collector/collect.py` | **Real** — runs and writes `data/jobs.json` + `data/meta.json` |
 | Dashboard search / filters / job detail / saved searches | **Real** — runs on the collected data |
 | "Closest to my profile" ranking | **Real** — TF-IDF similarity computed in the browser |
@@ -26,18 +29,22 @@ saved searches and Telegram alerts.
 
 ---
 
-## Sources
+## Sources, and why only three
 
-All five endpoints are free and public. Each job keeps its source name and original URL.
+Every job keeps its provider name and the original listing URL, and each card links to that
+listing (a follow link, no `nofollow`), with the provider named as the source.
 
-- [RemoteOK](https://remoteok.com/api) — remote jobs, worldwide
-- [Arbeitnow](https://www.arbeitnow.com/api/job-board-api) — European job board, paginated
-- [Remotive](https://remotive.com/api/remote-jobs) — remote jobs
-- [Jobicy](https://jobicy.com/api/v2/remote-jobs) — remote jobs
-- [Himalayas](https://himalayas.app/jobs/api) — remote jobs
+| Source | Terms (checked 2026-12-19) | Status |
+| --- | --- | --- |
+| [RemoteOK](https://remoteok.com/api) | Link back to the RemoteOK job URL with a follow link and mention RemoteOK as the source; no logo use | **Used** |
+| [Arbeitnow](https://www.arbeitnow.com/api/job-board-api) | Free public API, link back to the site, no abuse; commercial use needs a paid plan | **Used** |
+| [Jobicy](https://jobicy.com/api/v2/remote-jobs) | Credit Jobicy with a direct link; every apply button goes to the original job URL | **Used** |
+| [Remotive](https://remotive.com/api-documentation) | Do not submit its jobs to third-party websites; displaying them to collect signups is a breach of its terms | **Not used** |
+| [Himalayas](https://himalayas.app/api) | May be shown on your own site, but must not be passed to other boards or aggregators, including through feeds | **Not used** |
 
-RemoteOK's API terms ask for attribution and a follow link — the dashboard footer and every
-job card credit the source.
+Remotive and Himalayas are excluded on purpose, not by accident: this demo is a third-party site
+with signup UI, and it publishes its dataset in a public repo, which is the "feed" their terms rule
+out. Both can come back behind a paid API agreement and a private backend.
 
 ---
 
@@ -51,7 +58,7 @@ public APIs ──► collector/collect.py ──► data/jobs.json ──► da
              n8n (every 6h) ──► Supabase (upsert) ──► n8n alert workflow ──► Telegram
 ```
 
-1. **Collect** — one request per source, retries, per-source timing.
+1. **Collect** — one request per source, retries, per-source timing (RemoteOK, Arbeitnow, Jobicy).
 2. **Normalize** — single schema: title, company, country, category (Arabic label), seniority,
    employment type, skills, salary, posted date, original URL, source.
 3. **Enrich** — category, seniority and skill extraction. In production this is an n8n AI node
@@ -101,7 +108,7 @@ TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=... python3 telegram/alert.py --send
 ├── data/jobs.json          # the collected dataset
 ├── data/meta.json          # run metadata: per-source counts, countries, categories
 ├── data/telegram-sample.json
-├── collector/collect.py    # the collector
+├── collector/collect.py    # the collector (3 sources, terms documented in the docstring)
 ├── collector/enrich_ai.py  # optional LLM enrichment pass
 ├── n8n/                    # importable n8n workflows (collector + alerts)
 ├── supabase/schema.sql     # tables, indexes, RLS, views, trigger
@@ -125,4 +132,4 @@ TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=... python3 telegram/alert.py --send
 ## License / attribution
 
 Demo code: MIT. Job data belongs to its original publishers — every row links back to the source
-posting. RemoteOK, Arbeitnow, Remotive, Jobicy and Himalayas are credited in the UI.
+posting, and RemoteOK, Arbeitnow and Jobicy are credited on each card.

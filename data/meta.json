@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T12:04:07.934116+00:00",
-  "total_jobs": 1049,
+  "generated_at": "2026-12-19T12:35:53.220451+00:00",
+  "total_jobs": 1015,
   "sources": [
     {
       "source": "RemoteOK",
@@ -10,59 +10,49 @@
     {
       "source": "Arbeitnow",
       "jobs": 900,
-      "seconds": 4.8
-    },
-    {
-      "source": "Remotive",
-      "jobs": 13,
-      "seconds": 0.1
+      "seconds": 4.9
     },
     {
       "source": "Jobicy",
       "jobs": 50,
       "seconds": 0.3
-    },
-    {
-      "source": "Himalayas",
-      "jobs": 20,
-      "seconds": 0.1
     }
   ],
   "errors": [],
   "countries": {
-    "Germany": 417,
-    "Worldwide": 153,
+    "Germany": 411,
+    "Worldwide": 146,
     "France": 124,
     "Switzerland": 93,
     "Netherlands": 91,
-    "United Kingdom": 89,
-    "United States": 63,
-    "Brazil": 5,
+    "United Kingdom": 88,
+    "United States": 46,
     "Australia": 4,
     "Canada": 4,
     "Philippines": 4,
+    "Brazil": 2,
     "Spain": 1,
     "Austria": 1
   },
   "categories": {
     "engineering": {
-      "count": 338,
+      "count": 328,
       "label_ar": "هندسة برمجيات"
     },
     "other": {
-      "count": 158,
+      "count": 154,
       "label_ar": "أخرى"
     },
     "data": {
-      "count": 146,
+      "count": 140,
       "label_ar": "بيانات وذكاء اصطناعي"
     },
     "sales": {
-      "count": 140,
+      "count": 134,
       "label_ar": "مبيعات"
     },
     "ops": {
-      "count": 75,
+      "count": 70,
       "label_ar": "عمليات وإدارة"
     },
     "marketing": {
@@ -70,15 +60,15 @@
       "label_ar": "تسويق"
     },
     "design": {
-      "count": 52,
+      "count": 54,
       "label_ar": "تصميم"
     },
     "finance": {
-      "count": 37,
+      "count": 34,
       "label_ar": "مالية ومحاسبة"
     },
     "support": {
-      "count": 24,
+      "count": 23,
       "label_ar": "دعم عملاء"
     },
     "product": {
@@ -86,10 +76,10 @@
       "label_ar": "منتجات"
     },
     "writing": {
-      "count": 5,
+      "count": 4,
       "label_ar": "محتوى وكتابة"
     }
   },
-  "oldest_posted_at": "2026-11-19T14:58:42+00:00",
+  "oldest_posted_at": "2026-12-14T20:40:37+00:00",
   "newest_posted_at": "2026-12-19T11:20:11+00:00"
 }

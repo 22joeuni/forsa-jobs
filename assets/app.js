@@ -229,7 +229,8 @@ function cardHTML(job) {
       <span>${relativeTime(job.posted_at)}</span>
       <span class="dot"></span>
       <span>${REMOTE_AR[job.remote] || job.remote}</span>
-      <span class="source-badge">${esc(job.source)}</span>
+      <a class="source-link" href="${esc(job.url)}" target="_blank" rel="noopener" data-source-link="1"
+         title="الإعلان الأصلي على ${esc(job.source)}">عبر ${esc(job.source)} ↗</a>
     </div>
   </article>`;
 }
@@ -286,7 +287,7 @@ function openDrawer(jobId, { push = true } = {}) {
       <div class="meta-cell"><span>المستوى</span><b>${SENIORITY_AR[job.seniority] || esc(job.seniority)}</b></div>
       <div class="meta-cell"><span>نوع التعاقد</span><b>${EMPLOYMENT_AR[job.employment_type] || esc(job.employment_type)}</b></div>
       <div class="meta-cell"><span>الراتب</span><b>${job.salary ? esc(job.salary) : "غير معلن"}</b></div>
-      <div class="meta-cell"><span>المصدر</span><b>${esc(job.source)}</b></div>
+      <div class="meta-cell"><span>المصدر</span><b><a href="${esc(job.url)}" target="_blank" rel="noopener" style="text-decoration:underline; text-underline-offset:3px">${esc(job.source)} ↗</a></b></div>
     </div>
     <h4>المهارات المرصودة</h4>
     <div class="card-tags">${(job.skills || []).length
@@ -449,6 +450,7 @@ function wireControls() {
   });
 
   $("#jobGrid")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-source-link]")) return; // let the credit link open the original listing
     const saveBtn = e.target.closest("[data-save]");
     if (saveBtn) { e.stopPropagation(); toggleSave(saveBtn.dataset.save); return; }
     const card = e.target.closest(".job-card");

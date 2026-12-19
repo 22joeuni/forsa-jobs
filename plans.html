@@ -6,9 +6,16 @@
 <title>الخطط والأسعار | فرصة</title>
 <meta name="description" content="خطط فرصة: مجاني للبحث، احترافي للتنبيهات والبحث المحفوظ، وأعمال للفرق والتصدير." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334e0a1'/%3E%3Cstop offset='1' stop-color='%237c6cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070c17'/%3E%3Cpath d='M20 44V20h18a9 9 0 010 18H28' stroke='url(%23g)' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/styles.css?v=20261219f" />
+<link rel="stylesheet" href="assets/styles.css?v=20261219g" />
 </head>
 <body>
+
+<div class="demo-bar">
+  <div class="container">
+    <b>نسخة عرض (Demo).</b> الوظائف بيانات حقيقية مسحوبة يدوياً من 3 مصادر عامة — الجدولة التلقائية والاشتراكات والتنبيهات على تيليجرام <b>مش متشغّلة</b> في النسخة دي.
+    <a href="architecture.html">إيه الحقيقي وإيه شكل الإنتاج؟</a>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="container">
@@ -33,8 +40,9 @@
       <span class="eyebrow" style="margin-bottom:16px"><span class="live-dot"></span> خطط اشتراك واضحة · بدون عقود</span>
       <h1 style="font-size:clamp(30px,4vw,50px); margin:14px auto 12px; max-width:16ch">اختار الخطة اللي على قد شغلك</h1>
       <p class="muted" style="max-width:56ch; margin:0 auto 26px">
-        البحث والتصفح مجاني دايماً. الخطط المدفوعة بتفتح التنبيهات الفورية، الأبحاث المحفوظة الأكثر، والتصدير للفرق.
+        البحث والتصفح مجاني دايماً. الخطط المدفوعة (شكلها في الإنتاج) بتفتح التنبيهات الفورية، الأبحاث المحفوظة الأكثر، والتصدير للفرق.
       </p>
+      <p class="demo-note">دي واجهة توضيحية للخطط: مفيش دفع ولا اشتراك حقيقي في النسخة دي، والأسعار شكلية.</p>
       <div class="plan-toggle" id="planToggle">
         <button class="active" data-period="monthly">شهري</button>
         <button data-period="yearly">سنوي <span class="tiny" style="opacity:.8">−20%</span></button>
@@ -56,7 +64,7 @@
             <li class="off"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg> تنبيهات تيليجرام</li>
             <li class="off"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6L6 18M6 6l12 12"/></svg> تصدير CSV</li>
           </ul>
-          <button class="btn btn-ghost btn-block" data-plan="مجاني">ابدأ مجاناً</button>
+          <button class="btn btn-ghost btn-block" data-plan="مجاني">افتح اللوحة مجاناً</button>
         </article>
 
         <article class="plan featured reveal">
@@ -71,7 +79,7 @@
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> ترتيب "الأقرب لملفي"</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> تصدير CSV</li>
           </ul>
-          <button class="btn btn-primary btn-block" data-plan="احترافي">ابدأ 7 أيام تجربة</button>
+          <button class="btn btn-primary btn-block" data-plan="احترافي">معاينة الخطة</button>
         </article>
 
         <article class="plan reveal">
@@ -85,7 +93,7 @@
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Webhook + وصول API</li>
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> دعم أولوية</li>
           </ul>
-          <button class="btn btn-ghost btn-block" data-plan="أعمال">تواصل معنا</button>
+          <button class="btn btn-ghost btn-block" data-plan="أعمال">معاينة الخطة</button>
         </article>
       </div>
 
@@ -124,7 +132,7 @@
       </div>
 
       <p class="tiny muted" style="margin-top:26px; text-align:center">
-        نسخة عرض: الدفع غير مفعّل في هذه النسخة، والخطط بتوضح شكل المنتج للعملاء.
+        نسخة عرض: الدفع غير مفعّل، والتنبيهات مش شغّالة — الخطط بتوضح شكل المنتج للعملاء.
       </p>
     </div>
   </section>
