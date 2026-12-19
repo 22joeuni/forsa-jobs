@@ -578,6 +578,8 @@ async function boot() {
   }
 
   state.matchScores = computeMatchScores(state.jobs);
+  const chipJobs = document.getElementById("chipJobs");
+  if (chipJobs) chipJobs.textContent = state.jobs.length.toLocaleString("en");
   buildSelects();
   readURL();
   syncControls();
