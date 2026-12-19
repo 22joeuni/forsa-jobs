@@ -121,7 +121,7 @@ python3 telegram/alert.py --send</pre>
       .replace(/\n/g, '<br>');
   }
 
-  fetch('data/telegram-sample.json').then((r) => r.json()).then((payload) => {
+  fetch('data/telegram-sample.json', { cache: 'no-store' }).then((r) => r.json()).then((payload) => {
     const body = payload.body;
     const buttons = (body.reply_markup?.inline_keyboard || []).flat();
     const now = new Date();
